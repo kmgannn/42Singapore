@@ -2,9 +2,14 @@
 
 # Description
 
-Recoding the printf() function from libc
+`ft_printf` is a custom reimplementation of the C standard library `printf` function, built as a modular static library (`libftprintf.a`). Its goal is to format and output data to standard output while returning the total number of characters printed.
 
-- buffer management not required
+The implementation separates format-string traversal, variadic argument tracking, and output formatting:
+
+* **Format loop (`ft_printf.c`):** Walks through the `format` string using an index (`i`), printing normal characters directly and advancing past `%<specifier>` pairs when a conversion is encountered.
+* **Variadic argument tracking (`<stdarg.h>`):** Declares a `va_list` variable (`cursor`) initialized with `va_start(cursor, format)` to skip `format`, advances through extra arguments via `va_arg(cursor, <type>)`, and cleans up with `va_end(cursor)`.
+* **Specifier dispatch & helpers (`ft_print_*.c`):** Matches each specifier character, pulls the argument with the matching C type in `va_arg`, and delegates printing to dedicated helper functions that return the number of characters written.
+
 ```
 • %c Prints a single character.
 • %s Prints a string (as defined by the common C convention).
@@ -16,16 +21,36 @@ Recoding the printf() function from libc
 • %X Prints a number in hexadecimal (base 16) uppercase format.
 • %% Prints a percent sign.
 ```
-- `ar` groups multiple compiled object files into a single static library ending in .a
-```
-ar rcs libftprintf.a file1.o file2.o
-```
-`r` replaces or add files to the archive
-`c` creates the library if it does not exist
-`s` s: Write an index (symbol table) into the archive to speed up linking
 
-The process of .c files (cc -c) -> .o files (ar rcs) -> libftprintf.a happens within the makefile by comparing the timestamp of the soucefile with the compiled file
+# Instructions
+
+## Compilation
+Yes—that fits right under **Compilation** (specifically explaining how the `Makefile` builds `libftprintf.a`).
+
+A couple of quick polish tips for putting it into your `README`:
+
+* **Fix the small typo** in `soucefile` → `sourcefile` and remove the duplicate `s:` in ``s` s: Write...`.
+* **Keep the `Makefile` snippet concise** (or show a multi-file example like `ft_printf.o ft_print_char.o` so it reflects your modular helper files).
+
+Here is how it looks dropped straight into **Compilation**:
+
+
+## Compilation
+
+Compile the library from the project root using the `Makefile`:
+
 ```
+make
+```
+
+Under the hood, `make` compares timestamps between each source file and its target, compiling `.c` files into `.o` object files (`cc -c`) and archiving them into `libftprintf.a` with `ar rcs`:
+
+* `ar` groups multiple compiled object files into a single static library ending in `.a`.
+* `r` replaces or adds files to the archive.
+* `c` creates the archive if it does not exist.
+* `s` writes an index (symbol table) into the archive to speed up linking.
+
+```makefile
 ft_printf.o: ft_printf.c
 	cc -Wall -Wextra -Werror -c ft_printf.c -o ft_printf.o
 
@@ -33,56 +58,49 @@ libftprintf.a: ft_printf.o
 	ar rcs libftprintf.a ft_printf.o
 ```
 
-##  **Variadic Functions**
-
-Printf takes in a variable number of parameters:
 ```
-#include <stdarg.h> /* Defines va… macros. */
-…
+Common `Makefile` targets:
+* `make` / `make all`: Build `libftprintf.a`.
+* `make clean`: Remove compiled `.o` object files.
+* `make fclean`: Remove `.o` object files and `libftprintf.a`.
+* `make re`: Run `fclean` followed by `all`.
+```
 
-int add_multiple_values (int argcount, ...)
+## Usage and Execution
+
+Include `ft_printf.h` in your source file and link against `libftprintf.a` when compiling:
+
+```c
+#include "ft_printf.h"
+
+int main(void)
 {
-  int counter, total = 0;
+	int count;
 
-  /* Declare a variable of type va_list. */
-  va_list argptr;
-
-  /* Initialize that variable.. */
-  va_start (argptr, argcount);
-
-  for (counter = 0; counter < argcount; counter++)
-    {
-      /* Get the next additional argument. */
-      total += va_arg (argptr, int);
-    }
-
-  /* End use of the argptr variable. */
-  va_end (argptr);
-
-  return total;
+	count = ft_printf("Val: %x %c\n", 15, 'A');
+	ft_printf("Printed: %d\n", count);
+	return (0);
 }
 ```
 
-- conversions of `c` `s` `p` `d` `i` `u` `x` `X` `%`
+Compile and run your test program:
 
-- allowed functions `malloc` `free` `write` `va_start` `va_arg` `va_copy` `va_end` 
-
-
-
-Function that takes a variable nubmer of arguments.
-- must specify at least one fixed argument with an explicitly declared data type
-
-
-# Instructions
-
-## **Compilation**
-
-
+```bash
+cc -Wall -Wextra -Werror main.c libftprintf.a -o test_printf
+./test_printf
+```
 
 # Resources
 
-* **Documentation & Manuals:** Standard Unix `man` pages for libc function prototypes and behaviors.
-* w3schools, FreeBSD when `man` pages weren't available, or reading how each parameters are being used.
+## Classic References & Documentation
 
-* **AI Usage Disclosure:**
-* AI tools were used during this project as an interactive planning and debugging partner to help structure a 7-day milestone timeline, review pointer arithmetic edge cases (such as backward memory copying in `ft_memmove`), and design safe memory-cleanup logic for complex parsing functions like `ft_split`. It is also used as a teaching tool to explain and give analogies when the manual didn't make sense, or to explain if my understanding of the manual is right.
+* **C Standard Library `<stdarg.h>` documentation:** Reference for `va_list`, `va_start`, `va_arg`, `va_copy`, and `va_end` (e.g., `man 3 stdarg` or `cppreference.com` C `<stdarg.h>` reference).
+* **Standard `printf` manual page:** Reference for format specifiers and return value behavior (`man 3 printf`).
+* **Kernighan & Ritchie, *The C Programming Language*:** Covers variadic functions, pointers, string traversal, and modular C program structure.
+
+## AI Usage
+
+AI was used as a learning and explanation aid for understanding project concepts rather than to generate a finished submission:
+
+* **Variadic mechanics (`<stdarg.h>`):** Clarified how `va_list` acts as a position tracker alongside `va_start`, `va_arg`, and `va_end`, why `va_arg` requires an explicit `va_list` variable and C type, and how `...` in the function prototype enables variadic calls.
+* **Control flow and modularity:** Walked through how the format-string index (`i`), `va_list` cursor, printed character counter, specifier dispatcher, and separate `ft_print_*.c` helper files interact.
