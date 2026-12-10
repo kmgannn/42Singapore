@@ -1,6 +1,6 @@
 #include "printf.h"
 
-int printstr(char *s)
+int printstr(const char *s)
 {
 	int char_counter = 0;
 	while (*s)
