@@ -25,15 +25,11 @@ The implementation separates format-string traversal, variadic argument tracking
 # Instructions
 
 ## Compilation
-Yes—that fits right under **Compilation** (specifically explaining how the `Makefile` builds `libftprintf.a`).
+
 
 A couple of quick polish tips for putting it into your `README`:
 
-* **Fix the small typo** in `soucefile` → `sourcefile` and remove the duplicate `s:` in ``s` s: Write...`.
 * **Keep the `Makefile` snippet concise** (or show a multi-file example like `ft_printf.o ft_print_char.o` so it reflects your modular helper files).
-
-Here is how it looks dropped straight into **Compilation**:
-
 
 ## Compilation
 

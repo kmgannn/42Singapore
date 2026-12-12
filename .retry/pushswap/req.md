@@ -2,27 +2,6 @@ must norminette, musn't quit unexpectedly except for undefined behaviour, no mem
 
 if needed, submit makefile that compiles with source file
 
-
-| a | b |
-|-|-|
-|8||
-|1||
-|6||
-|3||
-|2||
-|5||
-|4||
-
-| a | b |
-|-|-|
-|1||
-|8||
-|6||
-|3||
-|2||
-|5||
-|4||
-
 swap operations (swapping first to elements of X)
 - do nothing if there's only one or no elements
 - can be done together at the same time
@@ -48,15 +27,19 @@ time complexity
 space complexity
 
 
-algorithm types
-# simple algo
-- bubble sort
-- selection sort
-- insertion sort
-- simple min/max extraction
+# Algorithm types
 
-# medium algo
-- chunk-based sorting
-- block-based partitioning
-- bucket sort adaptations
-- range-based sorting
+## Simple Algo
+| Algorithm | Core Mechanism | Worst Time / Extra Space | `push_swap` Fit | Pros | Cons |
+| --- | --- | --- | --- | --- | --- |
+| **Bubble Sort** | Repeatedly swaps adjacent out-of-order neighbors | $O(n^2)$ / $O(1)$ | High move count; requires rotating deep pairs to top + `sa` | Easy to grasp; only swaps adjacent elements at the top of `a` | Slow on large/reversed lists; lots of `ra`/`rra` + `sa` overhead |
+| **Selection Sort** | Scans for next smallest/largest item and places it in sequence | $O(n^2)$ / $O(1)$ | Heavy scanning + rotations to bring target to top of `a` | Clear per-round target; predictable scan structure | Still scans unsorted items even when nearly sorted; rotation-heavy |
+| **Insertion Sort** | Inserts each next item into its sorted spot | $O(n^2)$ / $O(1)$ | Good when nearly sorted; awkward deep shifts on stacks | Approaches $O(n)$ on already/nearly sorted inputs; builds ordered prefix | Shifting into the middle of a stack costs extra moves vs. arrays |
+| **Min/Max Extraction** | Finds `min` or `max`, rotates to top, pushes (`pb`) to stash `b` | $O(n^2)$ / $O(1)$ | Very natural with stacks `a` and `b`; clean and easy to debug | Uses stack `b` cleanly as a staging stash; straightforward logic | Still $O(n^2)$ moves as `n` grows to 100 or 500 |
+| **Gnome Sort** | Single pointer steps forward if sorted; swaps & steps back if not | $O(n^2)$ / $O(1)$ | Stepping backward in a stack means `rra`—costly in moves | Minimal control logic without nested loops | Reverse-rotating (`rra`) to step backward racks up extra instructions |
+| **Cocktail Shaker** | Alternates left-to-right and right-to-left neighbor swaps | $O(n^2)$ / $O(1)$ | Reduces one-way turtle lag slightly, still rotation-heavy | Fixes one-directional "turtle" lag in a single pass | Still relies on neighbor swaps and stack rotations; high move count |
+| **Odd-Even Sort** | Alternates swapping odd-even pairs and even-odd pairs | $O(n^2)$ / $O(1)$ | Sequential stack gets no parallel benefit; extra pass overhead | Clean two-phase parity rule; great teaching model for parallelism | Inefficient on a single sequential stack; many passes on large `n` |
+
+## Medium algo
+
+## Complex algo
