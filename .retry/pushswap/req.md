@@ -43,3 +43,17 @@ space complexity
 ## Medium algo
 
 ## Complex algo
+
+# Algorithm usage
+
+## Representing stack
+- Doubly linked list
+
+|Pros|Cons|
+|-|-|
+| All operations shift the pointer without moving the array | Each node requires memory allocation which must be tracked and freed cleanly (valgrind is watching) |
+
+- Integer Array
+|Pros|Cons|
+|-|-|
+|Simple and fast to index|Needing to size and free the memory buffer correctly, |
