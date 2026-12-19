@@ -38,5 +38,7 @@ void ft_sb(t_node **stack_b)
     ft_putendl_fd("sb", 1);
 }
 
-int ft_ss()
-{}
+int ft_ss(t_node **stack_a, t_node **stack_b)
+{
+    if (!stack_a)
+}
