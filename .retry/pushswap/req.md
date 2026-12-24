@@ -58,6 +58,6 @@ space complexity
 |-|-|
 |Simple and fast to index|Needing to size and free the memory buffer correctly, |
 
-If you tried to use a rigid array where position++ handles everything, every time you pushed an element to stack b, you would have to shift every single item in memory to make room or plug the gap. That would become extremely messy and slow.
+If you tried to use a rigid array where position++ handles everything, every time you pushed an element to stack b, you would have to shift every single item in memory to make room or plug the gap. That would become extremely messy and slow. For bottom/top of the stack elements, to remove or insert requires shifting the elements up andd down.
 
 A linked list node solves this because the items don't need to sit next to each other in memory. Each node carries its own value plus a physical address (*next) pointing straight to the next node, no matter where it lives in memory. When you do pb, you aren't shifting an array—you are just instantly changing one pointer to snap a node onto the top of stack
